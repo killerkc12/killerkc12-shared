@@ -7,13 +7,14 @@ Code shared by the killerkc12.in apps (FinTrack Pro, MasteryTech, TaskBoard):
 
 ## Install
 
-Apps install it straight from GitHub, pinned to a release tag:
+Apps install it straight from GitHub, pinned to an exact commit (an HTTPS tarball, so
+Vercel needs no SSH key or token, and the lockfile gets an integrity checksum):
 
-```json
-"dependencies": {
-  "@killerkc12/shared": "github:killerkc12/killerkc12-shared#v1.0.0"
-}
+```bash
+npm install https://codeload.github.com/killerkc12/killerkc12-shared/tar.gz/<commit-sha>
 ```
+
+Current version: `1.0.0` at commit `a5aa0fb6a8d54da8a82cabb4f8858925cb8c028a`.
 
 Peer dependencies: `react >= 18` and `firebase >= 10`, which every app already has.
 
@@ -32,7 +33,8 @@ await ssoSignOut(auth);       // log out of every app (guests only locally)
 
 ## Releasing a change
 
-1. Edit `src/`, then `npm install && npm run build` (the built `dist/` is committed, so apps
-   need no build step to install it).
-2. Bump `version` in `package.json`, commit, and tag: `git tag v1.1.0 && git push --tags`.
-3. In each app, change the `#v1.0.0` in its dependency to the new tag and run `npm install`.
+1. Edit `src/`, then `npm install && npm run build`. The built `dist/` is committed, so apps
+   need no build step to install it.
+2. Bump `version` in `package.json` and update "Current version" above, then commit and push.
+3. In each app (FinTrack Pro, MasteryTech, TaskBoard) run the install command above with the
+   new commit SHA, and push.
