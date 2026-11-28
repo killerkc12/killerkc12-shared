@@ -4,6 +4,7 @@ Code shared by the killerkc12.in apps (FinTrack Pro, MasteryTech, TaskBoard):
 
 - **Single sign-on helpers** for [auth.killerkc12.in](https://auth.killerkc12.in)
 - **`<AppSwitcher>`**, the menu for jumping between apps
+- **`showUpdateToast(onReload)`**, the "new version available" notice for PWA updates
 - **Analytics** (PostHog): `initAnalytics(site)`, `identifyUser(uid)`, `resetAnalytics()`
 
 ## Install
@@ -15,7 +16,7 @@ Vercel needs no SSH key or token, and the lockfile gets an integrity checksum):
 npm install https://codeload.github.com/killerkc12/killerkc12-shared/tar.gz/<commit-sha>
 ```
 
-Current version: `1.0.0` at commit `a5aa0fb6a8d54da8a82cabb4f8858925cb8c028a`.
+Current version: see `version` in `package.json`; apps pin a commit SHA.
 
 Peer dependencies: `react >= 18`, `firebase >= 10` and `posthog-js`.
 

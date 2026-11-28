@@ -1,6 +1,6 @@
 {
   "name": "@killerkc12/shared",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Shared single sign-on helper and app switcher for killerkc12.in apps",
   "type": "module",
   "main": "./dist/index.js",
