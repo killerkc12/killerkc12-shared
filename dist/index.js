@@ -1,5 +1,33 @@
 // src/sso.ts
 import { signInWithCustomToken, signOut } from "firebase/auth";
+
+// src/analytics.ts
+import posthog from "posthog-js";
+var KEY = "phc_CFNWkYzetFBf9KmMQcZn9ej57x5sVqRGod7KDHLRFP6g";
+var HOST = "https://us.i.posthog.com";
+var started = false;
+function initAnalytics(site) {
+  if (started || typeof window === "undefined") return;
+  if (location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
+  posthog.init(KEY, {
+    api_host: HOST,
+    defaults: "2026-08-30",
+    persistence: "localStorage",
+    person_profiles: "identified_only",
+    mask_all_text: true,
+    disable_session_recording: true
+  });
+  posthog.register({ site });
+  started = true;
+}
+function identifyUser(uid) {
+  if (started && uid) posthog.identify(uid);
+}
+function resetAnalytics() {
+  if (started) posthog.reset();
+}
+
+// src/sso.ts
 var AUTH = "https://auth.killerkc12.in";
 var LAST_REDIRECT = "kc_sso_redirect_at";
 async function ssoSignIn(auth) {
@@ -12,6 +40,7 @@ async function ssoSignIn(auth) {
       sessionStorage.removeItem(LAST_REDIRECT);
     } catch {
     }
+    identifyUser(user.uid);
     return user;
   } catch {
     return null;
@@ -37,6 +66,7 @@ async function ssoSignOut(auth) {
     } catch {
     }
   }
+  resetAnalytics();
   await signOut(auth);
 }
 
@@ -112,7 +142,10 @@ var AppSwitcher = ({ current }) => {
 export {
   AppSwitcher,
   goToLogin,
+  identifyUser,
+  initAnalytics,
   redirectToLogin,
+  resetAnalytics,
   ssoSignIn,
   ssoSignOut
 };

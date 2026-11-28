@@ -1,5 +1,6 @@
 // Single sign-on through auth.killerkc12.in (see that repo's README).
 import { Auth, User, signInWithCustomToken, signOut } from 'firebase/auth';
+import { identifyUser, resetAnalytics } from './analytics';
 
 const AUTH = 'https://auth.killerkc12.in';
 const LAST_REDIRECT = 'kc_sso_redirect_at';
@@ -12,6 +13,7 @@ export async function ssoSignIn(auth: Auth): Promise<User | null> {
     const { token } = await r.json();
     const user = (await signInWithCustomToken(auth, token)).user;
     try { sessionStorage.removeItem(LAST_REDIRECT); } catch { /* ignore */ }
+    identifyUser(user.uid);
     return user;
   } catch {
     return null;
@@ -45,5 +47,6 @@ export async function ssoSignOut(auth: Auth): Promise<void> {
       await fetch(`${AUTH}/api/logout`, { method: 'POST', credentials: 'include' });
     } catch { /* still sign out locally */ }
   }
+  resetAnalytics();
   await signOut(auth);
 }

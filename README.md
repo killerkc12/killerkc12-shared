@@ -4,6 +4,7 @@ Code shared by the killerkc12.in apps (FinTrack Pro, MasteryTech, TaskBoard):
 
 - **Single sign-on helpers** for [auth.killerkc12.in](https://auth.killerkc12.in)
 - **`<AppSwitcher>`**, the menu for jumping between apps
+- **Analytics** (PostHog): `initAnalytics(site)`, `identifyUser(uid)`, `resetAnalytics()`
 
 ## Install
 
@@ -16,7 +17,7 @@ npm install https://codeload.github.com/killerkc12/killerkc12-shared/tar.gz/<com
 
 Current version: `1.0.0` at commit `a5aa0fb6a8d54da8a82cabb4f8858925cb8c028a`.
 
-Peer dependencies: `react >= 18` and `firebase >= 10`, which every app already has.
+Peer dependencies: `react >= 18`, `firebase >= 10` and `posthog-js`.
 
 ## Use
 
@@ -29,6 +30,10 @@ redirectToLogin();            // automatic redirect; returns false if it would l
 await ssoSignOut(auth);       // log out of every app (guests only locally)
 
 <AppSwitcher current="taskboard" />   // 'fintrack' | 'masterytech' | 'taskboard'
+
+initAnalytics('taskboard');  // once, at startup (skipped on localhost)
+identifyUser(user.uid);      // when signed in; ssoSignIn does this automatically
+resetAnalytics();            // ssoSignOut does this automatically
 ```
 
 ## Releasing a change
