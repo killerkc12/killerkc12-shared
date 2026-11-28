@@ -11,6 +11,7 @@ export async function ssoSignIn(auth: Auth): Promise<User | null> {
     const r = await fetch(`${AUTH}/api/token`, { credentials: 'include' });
     if (!r.ok) return null;
     const { token } = await r.json();
+    if (!token) return null; // not signed in
     const user = (await signInWithCustomToken(auth, token)).user;
     try { sessionStorage.removeItem(LAST_REDIRECT); } catch { /* ignore */ }
     identifyUser(user.uid);
