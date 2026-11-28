@@ -1,0 +1,28 @@
+{
+  "name": "@killerkc12/shared",
+  "version": "1.0.0",
+  "description": "Shared single sign-on helper and app switcher for killerkc12.in apps",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=esm --target=es2020 --jsx=automatic --external:react --external:react/jsx-runtime --external:firebase --external:firebase/* --outfile=dist/index.js && tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "firebase": ">=10",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "esbuild": "0.25.10",
+    "firebase": "12.19.0",
+    "react": "^18.2.0",
+    "typescript": "~5.8.0"
+  }
+}

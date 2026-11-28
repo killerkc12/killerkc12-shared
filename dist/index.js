@@ -1,0 +1,118 @@
+// src/sso.ts
+import { signInWithCustomToken, signOut } from "firebase/auth";
+var AUTH = "https://auth.killerkc12.in";
+var LAST_REDIRECT = "kc_sso_redirect_at";
+async function ssoSignIn(auth) {
+  try {
+    const r = await fetch(`${AUTH}/api/token`, { credentials: "include" });
+    if (!r.ok) return null;
+    const { token } = await r.json();
+    const user = (await signInWithCustomToken(auth, token)).user;
+    try {
+      sessionStorage.removeItem(LAST_REDIRECT);
+    } catch {
+    }
+    return user;
+  } catch {
+    return null;
+  }
+}
+function goToLogin() {
+  window.location.assign(`${AUTH}/?redirect=${encodeURIComponent(window.location.href)}`);
+}
+function redirectToLogin() {
+  try {
+    const last = Number(sessionStorage.getItem(LAST_REDIRECT) || 0);
+    if (Date.now() - last < 6e4) return false;
+    sessionStorage.setItem(LAST_REDIRECT, String(Date.now()));
+  } catch {
+  }
+  goToLogin();
+  return true;
+}
+async function ssoSignOut(auth) {
+  if (auth.currentUser && !auth.currentUser.isAnonymous) {
+    try {
+      await fetch(`${AUTH}/api/logout`, { method: "POST", credentials: "include" });
+    } catch {
+    }
+  }
+  await signOut(auth);
+}
+
+// src/AppSwitcher.tsx
+import { useEffect, useRef, useState } from "react";
+import { jsx, jsxs } from "react/jsx-runtime";
+var APPS = [
+  { id: "fintrack", name: "FinTrack Pro", text: "Money, cards and loans", url: "https://fintrackpro.killerkc12.in/", color: "#4f46e5", mark: "FP" },
+  { id: "masterytech", name: "MasteryTech", text: "System design, DBA, DSA", url: "https://masterytech.killerkc12.in/", color: "#5A5A40", mark: "M" },
+  { id: "taskboard", name: "TaskBoard", text: "Lists and tasks", url: "https://taskboard.killerkc12.in/", color: "#2684fc", mark: "TB" }
+];
+var s = {
+  wrap: { position: "relative", display: "inline-block", fontFamily: "Inter, system-ui, sans-serif" },
+  button: { width: 40, height: 40, borderRadius: 10, border: 0, background: "transparent", cursor: "pointer", display: "grid", placeItems: "center", color: "inherit" },
+  panel: { position: "absolute", right: 0, top: 46, width: 280, maxWidth: "calc(100vw - 24px)", background: "#fff", color: "#111827", borderRadius: 16, boxShadow: "0 20px 40px -12px rgba(0,0,0,.35)", border: "1px solid #e5e7eb", padding: 8, zIndex: 1e3 },
+  heading: { fontSize: 12, fontWeight: 600, color: "#6b7280", padding: "8px 10px 6px", margin: 0 },
+  item: { display: "flex", alignItems: "center", gap: 12, padding: "10px", borderRadius: 12, textDecoration: "none", color: "#111827" },
+  mark: { width: 36, height: 36, borderRadius: 10, color: "#fff", display: "grid", placeItems: "center", fontWeight: 800, fontSize: 13, flex: "none" },
+  name: { fontSize: 15, fontWeight: 600, lineHeight: 1.2, margin: 0 },
+  text: { fontSize: 12, color: "#6b7280", margin: "2px 0 0" },
+  here: { marginLeft: "auto", fontSize: 11, fontWeight: 600, color: "#6b7280" },
+  footer: { display: "block", textAlign: "center", fontSize: 13, fontWeight: 600, color: "#374151", textDecoration: "none", padding: "10px", marginTop: 4, borderTop: "1px solid #f3f4f6" }
+};
+var AppSwitcher = ({ current }) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  return /* @__PURE__ */ jsxs("div", { ref, style: s.wrap, children: [
+    /* @__PURE__ */ jsx("button", { type: "button", style: s.button, "aria-label": "Switch app", "aria-expanded": open, title: "Switch app", onClick: () => setOpen(!open), children: /* @__PURE__ */ jsx("svg", { width: "20", height: "20", viewBox: "0 0 20 20", fill: "currentColor", "aria-hidden": "true", children: [3, 10, 17].flatMap((x) => [3, 10, 17].map((y) => /* @__PURE__ */ jsx("circle", { cx: x, cy: y, r: "2" }, `${x}-${y}`))) }) }),
+    open && /* @__PURE__ */ jsxs("div", { style: s.panel, role: "menu", children: [
+      /* @__PURE__ */ jsx("p", { style: s.heading, children: "killerkc12.in apps" }),
+      APPS.map((a) => /* @__PURE__ */ jsxs(
+        "a",
+        {
+          href: a.url,
+          role: "menuitem",
+          style: { ...s.item, background: a.id === current ? "#f3f4f6" : void 0 },
+          onMouseEnter: (e) => {
+            e.currentTarget.style.background = "#f3f4f6";
+          },
+          onMouseLeave: (e) => {
+            e.currentTarget.style.background = a.id === current ? "#f3f4f6" : "";
+          },
+          children: [
+            /* @__PURE__ */ jsx("span", { style: { ...s.mark, background: a.color }, children: a.mark }),
+            /* @__PURE__ */ jsxs("span", { children: [
+              /* @__PURE__ */ jsx("p", { style: s.name, children: a.name }),
+              /* @__PURE__ */ jsx("p", { style: s.text, children: a.text })
+            ] }),
+            a.id === current && /* @__PURE__ */ jsx("span", { style: s.here, children: "Here" })
+          ]
+        },
+        a.id
+      )),
+      /* @__PURE__ */ jsx("a", { href: "https://killerkc12.in/", style: s.footer, children: "All projects \u2192" })
+    ] })
+  ] });
+};
+export {
+  AppSwitcher,
+  goToLogin,
+  redirectToLogin,
+  ssoSignIn,
+  ssoSignOut
+};
