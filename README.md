@@ -4,7 +4,8 @@ Code shared by the killerkc12.in apps (FinTrack Pro, MasteryTech, TaskBoard):
 
 - **Single sign-on helpers** for [auth.killerkc12.in](https://auth.killerkc12.in)
 - **`<AppSwitcher>`**, the menu for jumping between apps
-- **`showUpdateToast(onReload)`**, the "new version available" notice for PWA updates
+- **`watchForUpdates({ registerSW, buildId })`**: PWA updates that only prompt when the page is really out of date
+- **`showUpdateToast(onReload)`**, the "new version available" notice it shows by default
 - **Analytics** (PostHog): `initAnalytics(site)`, `identifyUser(uid)`, `resetAnalytics()`
 
 ## Install
@@ -16,7 +17,7 @@ Vercel needs no SSH key or token, and the lockfile gets an integrity checksum):
 npm install https://codeload.github.com/killerkc12/killerkc12-shared/tar.gz/<commit-sha>
 ```
 
-Current version: see `version` in `package.json`; apps pin a commit SHA.
+Current version: 1.3.0 (see `version` in `package.json`); apps pin a commit SHA.
 
 Peer dependencies: `react >= 18`, `firebase >= 10` and `posthog-js`.
 
@@ -36,6 +37,20 @@ initAnalytics('taskboard');  // once, at startup (skipped on localhost)
 identifyUser(user.uid);      // when signed in; ssoSignIn does this automatically
 resetAnalytics();            // ssoSignOut does this automatically
 ```
+
+### PWA updates
+
+```js
+import { registerSW } from 'virtual:pwa-register';
+watchForUpdates({ registerSW, buildId: __BUILD_ID__ });              // default: the shared toast
+watchForUpdates({ registerSW, buildId: __BUILD_ID__, onUpdate: apply => openMyModal(apply) });
+```
+
+The app's build must define `__BUILD_ID__` and write the same id to `/version.json` as
+`{ "build": "<id>" }` (not precached). The page compares its own id with the deployed one at
+startup, when the tab becomes visible and every 30 minutes, and prompts only if they differ. A
+waiting service worker for the build the page already runs is activated silently, so a reload
+never leads to a pointless "new version" prompt.
 
 ## Releasing a change
 

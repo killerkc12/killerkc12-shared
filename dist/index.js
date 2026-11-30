@@ -189,8 +189,79 @@ function showUpdateToast(onReload, message = "A new version is available.") {
   document.body.appendChild(el);
   shown = el;
 }
+
+// src/pwaUpdates.ts
+var registration;
+function activateWaiting(reload) {
+  const waiting = registration?.waiting;
+  if (!waiting) return false;
+  if (reload) {
+    let done = false;
+    const go = () => {
+      if (!done) {
+        done = true;
+        window.location.reload();
+      }
+    };
+    navigator.serviceWorker.addEventListener("controllerchange", go, { once: true });
+    setTimeout(go, 3e3);
+  }
+  waiting.postMessage({ type: "SKIP_WAITING" });
+  return true;
+}
+function applyUpdate() {
+  if (!activateWaiting(true)) window.location.reload();
+}
+function watchForUpdates(options) {
+  if (typeof window === "undefined") return;
+  const { registerSW, buildId, versionUrl = "/version.json", intervalMs = 30 * 60 * 1e3 } = options;
+  const onUpdate = options.onUpdate ?? ((apply) => showUpdateToast(apply));
+  let prompted = false;
+  const deployed = async () => {
+    try {
+      const res = await fetch(versionUrl, { cache: "no-store" });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return typeof data?.build === "string" ? data.build : null;
+    } catch {
+      return null;
+    }
+  };
+  const prompt = () => {
+    if (prompted) return;
+    prompted = true;
+    onUpdate(applyUpdate);
+  };
+  const check = async () => {
+    const live = await deployed();
+    if (live && live !== buildId) prompt();
+  };
+  registerSW({
+    async onNeedRefresh() {
+      const live = await deployed();
+      if (live === null || live !== buildId) prompt();
+      else activateWaiting(false);
+    },
+    onRegisteredSW(_url, reg) {
+      registration = reg;
+      setInterval(() => {
+        reg?.update().catch(() => {
+        });
+        void check();
+      }, intervalMs);
+    }
+  });
+  setTimeout(() => void check(), 3e3);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    registration?.update().catch(() => {
+    });
+    void check();
+  });
+}
 export {
   AppSwitcher,
+  applyUpdate,
   goToLogin,
   identifyUser,
   initAnalytics,
@@ -198,5 +269,6 @@ export {
   resetAnalytics,
   showUpdateToast,
   ssoSignIn,
-  ssoSignOut
+  ssoSignOut,
+  watchForUpdates
 };
