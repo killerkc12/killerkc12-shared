@@ -19,7 +19,7 @@ Vercel needs no SSH key or token, and the lockfile gets an integrity checksum):
 npm install https://codeload.github.com/killerkc12/killerkc12-shared/tar.gz/<commit-sha>
 ```
 
-Current version: 1.4.1 (see `version` in `package.json`); apps pin a commit SHA.
+Current version: 1.5.0 (see `version` in `package.json`); apps pin a commit SHA.
 
 Peer dependencies: `react >= 18`; `firebase >= 10` and `posthog-js` are optional (only the main entry's sign-in and analytics need them).
 
@@ -34,7 +34,7 @@ redirectToLogin();            // automatic redirect; returns false if it would l
 await ssoSignOut(auth);       // log out of every app (guests only locally)
 
 <AppSwitcher current="taskboard" />   // 'portfolio' | 'masterytech' | 'fintrack' | 'taskboard' | 'pickshelf' | 'carcost'
-<FamilyBar current="taskboard" />     // top of public pages (landing, about)
+<FamilyBar current="taskboard" maxWidth={1280} gutter={24} />  // top of public pages; match your nav's width and side padding
 <FamilyFooter note="App-specific line, e.g. a disclaimer" />
 
 initAnalytics('taskboard');  // once, at startup (skipped on localhost)

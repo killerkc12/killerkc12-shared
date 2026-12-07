@@ -217,10 +217,10 @@ var AppSwitcher = ({ current }) => {
     open && /* @__PURE__ */ jsx(AppMenu, { current })
   ] });
 };
-var FamilyBar = ({ current, maxWidth = 1152 }) => {
+var FamilyBar = ({ current, maxWidth = 1152, gutter = 16 }) => {
   const [open, setOpen] = useState(false);
   const ref = useDismiss(open, setOpen);
-  return /* @__PURE__ */ jsx("div", { style: { background: KC.green, color: "#fff", fontFamily: FONT, fontSize: 13, position: "relative", zIndex: 900 }, children: /* @__PURE__ */ jsxs("div", { style: { maxWidth, margin: "0 auto", padding: "6px 16px", display: "flex", alignItems: "center", justifyContent: "space-between" }, children: [
+  return /* @__PURE__ */ jsx("div", { style: { background: KC.green, color: "#fff", fontFamily: FONT, fontSize: 13, position: "relative", zIndex: 900 }, children: /* @__PURE__ */ jsxs("div", { style: { maxWidth, margin: "0 auto", padding: `6px ${gutter}px`, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between" }, children: [
     /* @__PURE__ */ jsxs("a", { href: HUB_URL, style: { display: "flex", alignItems: "center", gap: 8, color: "rgba(255,255,255,.92)", textDecoration: "none", fontWeight: 600 }, children: [
       /* @__PURE__ */ jsx(KcBadge, { size: 20 }),
       " killerkc12.in"
@@ -249,9 +249,9 @@ var SOCIALS = [
   { label: "LinkedIn", url: "https://www.linkedin.com/in/killerkc12/" },
   { label: "YouTube", url: "https://www.youtube.com/channel/UCAmdURTMLgwCJuiswA9P2Gg/" }
 ];
-var FamilyFooter = ({ note, maxWidth = 1152 }) => {
+var FamilyFooter = ({ note, maxWidth = 1152, gutter = 16 }) => {
   const link = { color: KC.nightSoft, textDecoration: "none" };
-  return /* @__PURE__ */ jsx("footer", { style: { background: KC.night, color: KC.nightSoft, fontFamily: FONT, fontSize: 14, marginTop: 48 }, children: /* @__PURE__ */ jsxs("div", { style: { maxWidth, margin: "0 auto", padding: "40px 16px", display: "grid", gap: 24 }, children: [
+  return /* @__PURE__ */ jsx("footer", { style: { background: KC.night, color: KC.nightSoft, fontFamily: FONT, fontSize: 14, marginTop: 48 }, children: /* @__PURE__ */ jsxs("div", { style: { maxWidth, margin: "0 auto", padding: `40px ${gutter}px`, boxSizing: "border-box", display: "grid", gap: 24 }, children: [
     note && /* @__PURE__ */ jsx("div", { style: { background: KC.nightCard, color: KC.nightText, borderRadius: 12, padding: "12px 16px" }, children: note }),
     /* @__PURE__ */ jsxs("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16 }, children: [
       /* @__PURE__ */ jsxs("a", { href: HUB_URL, style: { display: "flex", alignItems: "center", gap: 8, color: KC.nightText, textDecoration: "none", fontWeight: 600 }, children: [

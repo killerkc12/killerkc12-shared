@@ -14,12 +14,15 @@ export declare const AppSwitcher: React.FC<{
     current: AppId;
 }>;
 /** Slim green strip for the very top of public pages: KC badge home link + "All apps" menu */
+/** `maxWidth` and `gutter` (side padding, px) should match the page's own nav so the edges line up */
 export declare const FamilyBar: React.FC<{
     current: AppId;
     maxWidth?: number;
+    gutter?: number;
 }>;
 /** Dark family footer for public pages. `note` = the app's own line (disclaimer, disclosure...) */
 export declare const FamilyFooter: React.FC<{
     note?: React.ReactNode;
     maxWidth?: number;
+    gutter?: number;
 }>;
