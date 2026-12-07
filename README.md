@@ -19,7 +19,7 @@ Vercel needs no SSH key or token, and the lockfile gets an integrity checksum):
 npm install https://codeload.github.com/killerkc12/killerkc12-shared/tar.gz/<commit-sha>
 ```
 
-Current version: 1.5.1 (see `version` in `package.json`); apps pin a commit SHA.
+Current version: 1.6.0 (see `version` in `package.json`); apps pin a commit SHA.
 
 Peer dependencies: `react >= 18`; `firebase >= 10` and `posthog-js` are optional (only the main entry's sign-in and analytics need them).
 
@@ -61,6 +61,20 @@ never leads to a pointless "new version" prompt.
 `@killerkc12/shared/family` exports only the family look (`AppSwitcher`, `FamilyBar`,
 `FamilyFooter`, `StopMark`, `KcBadge`, `APPS`, `KC`), with no firebase or PostHog imports. It is
 marked `"use client"`, so Next.js server layouts can render it directly.
+
+### Static sites (no React)
+
+`dist/kc-family.js` is a small plain-JavaScript build of the bar and footer (~6 KB). Copy it into
+the site, since those CSPs only allow scripts from `'self'`, then mark where they go:
+
+```html
+<div data-kc-bar="pickshelf" data-kc-max-width="1100px" data-kc-gutter="24px"></div>
+...
+<div data-kc-footer data-kc-note="Optional line for this app" data-kc-max-width="1100px"></div>
+<script src="kc-family.js" defer></script>
+```
+
+After changing the app list, copy the new `dist/kc-family.js` into PickShelf and the portfolio.
 
 ### Adding an app
 
