@@ -1,9 +1,11 @@
 # @killerkc12/shared
 
-Code shared by the killerkc12.in apps (FinTrack Pro, MasteryTech, TaskBoard):
+Code shared by the killerkc12.in apps (FinTrack Pro, MasteryTech, TaskBoard, CarCost):
 
 - **Single sign-on helpers** for [auth.killerkc12.in](https://auth.killerkc12.in)
-- **`<AppSwitcher>`**, the menu for jumping between apps
+- **The family look**: `<AppSwitcher>` (grid-icon menu for app headers), `<FamilyBar>` (slim green
+  strip for the top of public pages) and `<FamilyFooter>`. All use one app list (`APPS`) with the
+  same codes and colours as the hub page's line map, so visitors always know they're on killerkc12.in
 - **`watchForUpdates({ registerSW, buildId })`**: PWA updates that only prompt when the page is really out of date
 - **`showUpdateToast(onReload)`**, the "new version available" notice it shows by default
 - **Analytics** (PostHog): `initAnalytics(site)`, `identifyUser(uid)`, `resetAnalytics()`
@@ -17,7 +19,7 @@ Vercel needs no SSH key or token, and the lockfile gets an integrity checksum):
 npm install https://codeload.github.com/killerkc12/killerkc12-shared/tar.gz/<commit-sha>
 ```
 
-Current version: 1.3.0 (see `version` in `package.json`); apps pin a commit SHA.
+Current version: 1.4.0 (see `version` in `package.json`); apps pin a commit SHA.
 
 Peer dependencies: `react >= 18`, `firebase >= 10` and `posthog-js`.
 
@@ -31,7 +33,9 @@ goToLogin();                  // send the visitor to auth.killerkc12.in and back
 redirectToLogin();            // automatic redirect; returns false if it would loop
 await ssoSignOut(auth);       // log out of every app (guests only locally)
 
-<AppSwitcher current="taskboard" />   // 'fintrack' | 'masterytech' | 'taskboard'
+<AppSwitcher current="taskboard" />   // 'portfolio' | 'masterytech' | 'fintrack' | 'taskboard' | 'pickshelf' | 'carcost'
+<FamilyBar current="taskboard" />     // top of public pages (landing, about)
+<FamilyFooter note="App-specific line, e.g. a disclaimer" />
 
 initAnalytics('taskboard');  // once, at startup (skipped on localhost)
 identifyUser(user.uid);      // when signed in; ssoSignIn does this automatically
@@ -52,10 +56,21 @@ startup, when the tab becomes visible and every 30 minutes, and prompts only if 
 waiting service worker for the build the page already runs is activated silently, so a reload
 never leads to a pointless "new version" prompt.
 
+### Apps without sign-in
+
+`@killerkc12/shared/family` exports only the family look (`AppSwitcher`, `FamilyBar`,
+`FamilyFooter`, `StopMark`, `KcBadge`, `APPS`, `KC`), with no firebase or PostHog imports. It is
+marked `"use client"`, so Next.js server layouts can render it directly.
+
+### Adding an app
+
+Add it to `APPS` in `src/apps.ts` (same code and colour as on the hub page), release, and update
+each app's pin.
+
 ## Releasing a change
 
 1. Edit `src/`, then `npm install && npm run build`. The built `dist/` is committed, so apps
    need no build step to install it.
 2. Bump `version` in `package.json` and update "Current version" above, then commit and push.
-3. In each app (FinTrack Pro, MasteryTech, TaskBoard) run the install command above with the
+3. In each app (FinTrack Pro, MasteryTech, TaskBoard, CarCost) run the install command above with the
    new commit SHA, and push.

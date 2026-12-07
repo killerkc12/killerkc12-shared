@@ -1,0 +1,212 @@
+"use client";
+
+// src/apps.ts
+var APPS = [
+  { id: "portfolio", code: "PF", name: "Portfolio", text: "My work and projects", url: "https://portfolio.killerkc12.in/", color: "#ff6f59" },
+  { id: "masterytech", code: "MT", name: "MasteryTech", text: "System design, DBA, DSA", url: "https://masterytech.killerkc12.in/", color: "#7cc4ff" },
+  { id: "fintrack", code: "FT", name: "FinTrack Pro", text: "Money, cards and loans", url: "https://fintrackpro.killerkc12.in/", color: "#8ad66d" },
+  { id: "taskboard", code: "TB", name: "TaskBoard", text: "Lists and tasks", url: "https://taskboard.killerkc12.in/", color: "#c9a2ff" },
+  { id: "pickshelf", code: "PS", name: "PickShelf", text: "Products I recommend", url: "https://pickshelf.killerkc12.in/", color: "#ffd23f" },
+  { id: "carcost", code: "CC", name: "CarCost", text: "EV vs petrol vs CNG costs", url: "https://cars.killerkc12.in/", color: "#3dd6c6" }
+];
+var HUB_URL = "https://killerkc12.in/";
+var KC = {
+  green: "#00463c",
+  lime: "#e6f5c8",
+  coral: "#ff6f59",
+  ink: "#0f1f1b",
+  soft: "#4f625d",
+  line: "#e3ebe7",
+  tint: "#f2f8f4",
+  night: "#0d1513",
+  nightCard: "#14201d",
+  nightText: "#eaf2ee",
+  nightSoft: "#a6b8b2"
+};
+
+// src/FamilyUI.tsx
+import { useEffect, useRef, useState } from "react";
+import { jsx, jsxs } from "react/jsx-runtime";
+var FONT = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+var StopMark = ({ app, size = 32 }) => /* @__PURE__ */ jsx("span", { "aria-hidden": "true", style: {
+  width: size,
+  height: size,
+  borderRadius: "50%",
+  flex: "none",
+  boxSizing: "border-box",
+  background: KC.green,
+  border: `${Math.max(3, Math.round(size / 9))}px solid ${app.color}`,
+  color: "#fff",
+  display: "inline-grid",
+  placeItems: "center",
+  fontFamily: FONT,
+  fontWeight: 700,
+  fontSize: Math.round(size * 0.3),
+  lineHeight: 1
+}, children: app.code });
+var KcBadge = ({ size = 20 }) => /* @__PURE__ */ jsx("span", { "aria-hidden": "true", style: {
+  width: size,
+  height: size,
+  borderRadius: "50%",
+  flex: "none",
+  background: KC.coral,
+  color: "#fff",
+  display: "inline-grid",
+  placeItems: "center",
+  fontFamily: FONT,
+  fontWeight: 700,
+  fontSize: Math.round(size * 0.45),
+  lineHeight: 1
+}, children: "KC" });
+function useDismiss(open, setOpen) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open, setOpen]);
+  return ref;
+}
+var panel = {
+  position: "absolute",
+  right: 0,
+  top: "calc(100% + 6px)",
+  width: 280,
+  maxWidth: "calc(100vw - 24px)",
+  background: "#fff",
+  color: KC.ink,
+  borderRadius: 16,
+  boxShadow: "0 20px 40px -12px rgba(0,0,0,.35)",
+  border: `1px solid ${KC.line}`,
+  padding: 8,
+  zIndex: 1e3,
+  fontFamily: FONT,
+  textAlign: "left"
+};
+var AppMenu = ({ current }) => /* @__PURE__ */ jsxs("div", { style: panel, role: "menu", children: [
+  /* @__PURE__ */ jsx("p", { style: { fontSize: 12, fontWeight: 600, color: KC.soft, padding: "8px 10px 6px", margin: 0 }, children: "killerkc12.in apps" }),
+  APPS.map((a) => {
+    const here = a.id === current;
+    return /* @__PURE__ */ jsxs(
+      "a",
+      {
+        href: a.url,
+        role: "menuitem",
+        "aria-current": here ? "page" : void 0,
+        style: { display: "flex", alignItems: "center", gap: 12, padding: 10, borderRadius: 12, textDecoration: "none", color: KC.ink, background: here ? KC.tint : void 0 },
+        onMouseEnter: (e) => {
+          e.currentTarget.style.background = KC.tint;
+        },
+        onMouseLeave: (e) => {
+          e.currentTarget.style.background = here ? KC.tint : "";
+        },
+        children: [
+          /* @__PURE__ */ jsx(StopMark, { app: a, size: 34 }),
+          /* @__PURE__ */ jsxs("span", { children: [
+            /* @__PURE__ */ jsx("span", { style: { display: "block", fontSize: 15, fontWeight: 600, lineHeight: 1.2 }, children: a.name }),
+            /* @__PURE__ */ jsx("span", { style: { display: "block", fontSize: 12, color: KC.soft, marginTop: 2 }, children: a.text })
+          ] }),
+          here && /* @__PURE__ */ jsx("span", { style: { marginLeft: "auto", fontSize: 11, fontWeight: 600, color: KC.soft }, children: "You're here" })
+        ]
+      },
+      a.id
+    );
+  }),
+  /* @__PURE__ */ jsx("a", { href: HUB_URL, style: { display: "block", textAlign: "center", fontSize: 13, fontWeight: 600, color: KC.green, textDecoration: "none", padding: 10, marginTop: 4, borderTop: `1px solid ${KC.line}` }, children: "All projects on killerkc12.in \u2192" })
+] });
+var AppSwitcher = ({ current }) => {
+  const [open, setOpen] = useState(false);
+  const ref = useDismiss(open, setOpen);
+  return /* @__PURE__ */ jsxs("div", { ref, style: { position: "relative", display: "inline-block" }, children: [
+    /* @__PURE__ */ jsx(
+      "button",
+      {
+        type: "button",
+        "aria-label": "Switch app",
+        "aria-expanded": open,
+        "aria-haspopup": "menu",
+        title: "Switch app",
+        onClick: () => setOpen(!open),
+        style: { width: 40, height: 40, borderRadius: 10, border: 0, background: "transparent", cursor: "pointer", display: "grid", placeItems: "center", color: "inherit" },
+        children: /* @__PURE__ */ jsx("svg", { width: "20", height: "20", viewBox: "0 0 20 20", fill: "currentColor", "aria-hidden": "true", children: [3, 10, 17].flatMap((x) => [3, 10, 17].map((y) => /* @__PURE__ */ jsx("circle", { cx: x, cy: y, r: "2" }, `${x}-${y}`))) })
+      }
+    ),
+    open && /* @__PURE__ */ jsx(AppMenu, { current })
+  ] });
+};
+var FamilyBar = ({ current, maxWidth = 1152 }) => {
+  const [open, setOpen] = useState(false);
+  const ref = useDismiss(open, setOpen);
+  return /* @__PURE__ */ jsx("div", { style: { background: KC.green, color: "#fff", fontFamily: FONT, fontSize: 13, position: "relative", zIndex: 900 }, children: /* @__PURE__ */ jsxs("div", { style: { maxWidth, margin: "0 auto", padding: "6px 16px", display: "flex", alignItems: "center", justifyContent: "space-between" }, children: [
+    /* @__PURE__ */ jsxs("a", { href: HUB_URL, style: { display: "flex", alignItems: "center", gap: 8, color: "rgba(255,255,255,.92)", textDecoration: "none", fontWeight: 600 }, children: [
+      /* @__PURE__ */ jsx(KcBadge, { size: 20 }),
+      " killerkc12.in"
+    ] }),
+    /* @__PURE__ */ jsxs("div", { ref, style: { position: "relative" }, children: [
+      /* @__PURE__ */ jsxs(
+        "button",
+        {
+          type: "button",
+          onClick: () => setOpen(!open),
+          "aria-expanded": open,
+          "aria-haspopup": "menu",
+          style: { display: "flex", alignItems: "center", gap: 6, background: open ? "rgba(255,255,255,.12)" : "transparent", color: "rgba(255,255,255,.92)", border: 0, borderRadius: 999, padding: "4px 10px", cursor: "pointer", font: "inherit" },
+          children: [
+            "All apps",
+            /* @__PURE__ */ jsx("svg", { width: "10", height: "10", viewBox: "0 0 10 10", "aria-hidden": "true", children: /* @__PURE__ */ jsx("path", { d: "M1 3l4 4 4-4", stroke: "currentColor", strokeWidth: "1.5", fill: "none" }) })
+          ]
+        }
+      ),
+      open && /* @__PURE__ */ jsx(AppMenu, { current })
+    ] })
+  ] }) });
+};
+var SOCIALS = [
+  { label: "GitHub", url: "https://github.com/killerkc12" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/killerkc12/" },
+  { label: "YouTube", url: "https://www.youtube.com/channel/UCAmdURTMLgwCJuiswA9P2Gg/" }
+];
+var FamilyFooter = ({ note, maxWidth = 1152 }) => {
+  const link = { color: KC.nightSoft, textDecoration: "none" };
+  return /* @__PURE__ */ jsx("footer", { style: { background: KC.night, color: KC.nightSoft, fontFamily: FONT, fontSize: 14, marginTop: 48 }, children: /* @__PURE__ */ jsxs("div", { style: { maxWidth, margin: "0 auto", padding: "40px 16px", display: "grid", gap: 24 }, children: [
+    note && /* @__PURE__ */ jsx("div", { style: { background: KC.nightCard, color: KC.nightText, borderRadius: 12, padding: "12px 16px" }, children: note }),
+    /* @__PURE__ */ jsxs("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16 }, children: [
+      /* @__PURE__ */ jsxs("a", { href: HUB_URL, style: { display: "flex", alignItems: "center", gap: 8, color: KC.nightText, textDecoration: "none", fontWeight: 600 }, children: [
+        /* @__PURE__ */ jsx(KcBadge, { size: 24 }),
+        " A killerkc12.in project"
+      ] }),
+      /* @__PURE__ */ jsx("nav", { "aria-label": "killerkc12 apps", style: { display: "flex", flexWrap: "wrap", gap: "8px 20px" }, children: APPS.map((a) => /* @__PURE__ */ jsxs("a", { href: a.url, style: { ...link, display: "flex", alignItems: "center", gap: 6 }, children: [
+        /* @__PURE__ */ jsx("span", { "aria-hidden": "true", style: { width: 8, height: 8, borderRadius: "50%", background: a.color } }),
+        a.name
+      ] }, a.id)) })
+    ] }),
+    /* @__PURE__ */ jsxs("div", { style: { display: "flex", flexWrap: "wrap", gap: 20, fontSize: 12 }, children: [
+      SOCIALS.map((s) => /* @__PURE__ */ jsx("a", { href: s.url, style: link, children: s.label }, s.label)),
+      /* @__PURE__ */ jsxs("span", { style: { marginLeft: "auto" }, children: [
+        "\xA9 ",
+        (/* @__PURE__ */ new Date()).getFullYear(),
+        " Kiran Chavan"
+      ] })
+    ] })
+  ] }) });
+};
+export {
+  APPS,
+  AppSwitcher,
+  FamilyBar,
+  FamilyFooter,
+  HUB_URL,
+  KC,
+  KcBadge,
+  StopMark
+};
