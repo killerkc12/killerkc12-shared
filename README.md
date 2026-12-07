@@ -19,7 +19,7 @@ Vercel needs no SSH key or token, and the lockfile gets an integrity checksum):
 npm install https://codeload.github.com/killerkc12/killerkc12-shared/tar.gz/<commit-sha>
 ```
 
-Current version: 1.5.0 (see `version` in `package.json`); apps pin a commit SHA.
+Current version: 1.5.1 (see `version` in `package.json`); apps pin a commit SHA.
 
 Peer dependencies: `react >= 18`; `firebase >= 10` and `posthog-js` are optional (only the main entry's sign-in and analytics need them).
 

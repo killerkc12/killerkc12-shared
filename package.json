@@ -1,6 +1,6 @@
 {
   "name": "@killerkc12/shared",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Shared sign-on, app switcher, family bar/footer and analytics for killerkc12.in apps",
   "type": "module",
   "main": "./dist/index.js",

@@ -87,13 +87,13 @@ export const AppSwitcher: React.FC<{ current: AppId }> = ({ current }) => {
 };
 
 /** Slim green strip for the very top of public pages: KC badge home link + "All apps" menu */
-/** `maxWidth` and `gutter` (side padding, px) should match the page's own nav so the edges line up */
-export const FamilyBar: React.FC<{ current: AppId; maxWidth?: number; gutter?: number }> = ({ current, maxWidth = 1152, gutter = 16 }) => {
+/** `maxWidth` and `gutter` (side padding: px number or any CSS length, e.g. 'max(5vw, 16px)') should match the page's own nav so the edges line up */
+export const FamilyBar: React.FC<{ current: AppId; maxWidth?: number | string; gutter?: number | string }> = ({ current, maxWidth = 1152, gutter = 16 }) => {
   const [open, setOpen] = useState(false);
   const ref = useDismiss(open, setOpen);
   return (
     <div style={{ background: KC.green, color: '#fff', fontFamily: FONT, fontSize: 13, position: 'relative', zIndex: 900 }}>
-      <div style={{ maxWidth, margin: '0 auto', padding: `6px ${gutter}px`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ maxWidth, margin: '0 auto', padding: `6px ${typeof gutter === 'number' ? `${gutter}px` : gutter}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <a href={HUB_URL} style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'rgba(255,255,255,.92)', textDecoration: 'none', fontWeight: 600 }}>
           <KcBadge size={20} /> killerkc12.in
         </a>
@@ -117,11 +117,11 @@ const SOCIALS = [
 ];
 
 /** Dark family footer for public pages. `note` = the app's own line (disclaimer, disclosure...) */
-export const FamilyFooter: React.FC<{ note?: React.ReactNode; maxWidth?: number; gutter?: number }> = ({ note, maxWidth = 1152, gutter = 16 }) => {
+export const FamilyFooter: React.FC<{ note?: React.ReactNode; maxWidth?: number | string; gutter?: number | string }> = ({ note, maxWidth = 1152, gutter = 16 }) => {
   const link: React.CSSProperties = { color: KC.nightSoft, textDecoration: 'none' };
   return (
     <footer style={{ background: KC.night, color: KC.nightSoft, fontFamily: FONT, fontSize: 14, marginTop: 48 }}>
-      <div style={{ maxWidth, margin: '0 auto', padding: `40px ${gutter}px`, boxSizing: 'border-box', display: 'grid', gap: 24 }}>
+      <div style={{ maxWidth, margin: '0 auto', padding: `40px ${typeof gutter === 'number' ? `${gutter}px` : gutter}`, boxSizing: 'border-box', display: 'grid', gap: 24 }}>
         {note && <div style={{ background: KC.nightCard, color: KC.nightText, borderRadius: 12, padding: '12px 16px' }}>{note}</div>}
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
           <a href={HUB_URL} style={{ display: 'flex', alignItems: 'center', gap: 8, color: KC.nightText, textDecoration: 'none', fontWeight: 600 }}>
