@@ -1,7 +1,7 @@
 // The killerkc12.in family: one list for the hub page, the app switcher, the family bar and
 // the footer. Codes and colours match the hub's line map (killerkc12/killerkc12.in app.js).
 
-export type AppId = 'portfolio' | 'masterytech' | 'fintrack' | 'taskboard' | 'pickshelf' | 'carcost';
+export type AppId = 'portfolio' | 'masterytech' | 'fintrack' | 'taskboard' | 'pickshelf' | 'carcost' | 'fittrack';
 
 export interface FamilyApp {
   id: AppId;
@@ -19,6 +19,7 @@ export const APPS: FamilyApp[] = [
   { id: 'taskboard', code: 'TB', name: 'TaskBoard', text: 'Lists and tasks', url: 'https://taskboard.killerkc12.in/', color: '#c9a2ff' },
   { id: 'pickshelf', code: 'PS', name: 'PickShelf', text: 'Products I recommend', url: 'https://pickshelf.killerkc12.in/', color: '#ffd23f' },
   { id: 'carcost', code: 'CC', name: 'CarCost', text: 'EV vs petrol vs CNG costs', url: 'https://cars.killerkc12.in/', color: '#3dd6c6' },
+  { id: 'fittrack', code: 'FK', name: 'FitTrack', text: 'Workouts and progress', url: 'https://fittrack.killerkc12.in/', color: '#ffa94d' },
 ];
 
 export const HUB_URL = 'https://killerkc12.in/';

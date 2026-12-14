@@ -7,7 +7,8 @@ var APPS = [
   { id: "fintrack", code: "FT", name: "FinTrack Pro", text: "Money, cards and loans", url: "https://fintrackpro.killerkc12.in/", color: "#8ad66d" },
   { id: "taskboard", code: "TB", name: "TaskBoard", text: "Lists and tasks", url: "https://taskboard.killerkc12.in/", color: "#c9a2ff" },
   { id: "pickshelf", code: "PS", name: "PickShelf", text: "Products I recommend", url: "https://pickshelf.killerkc12.in/", color: "#ffd23f" },
-  { id: "carcost", code: "CC", name: "CarCost", text: "EV vs petrol vs CNG costs", url: "https://cars.killerkc12.in/", color: "#3dd6c6" }
+  { id: "carcost", code: "CC", name: "CarCost", text: "EV vs petrol vs CNG costs", url: "https://cars.killerkc12.in/", color: "#3dd6c6" },
+  { id: "fittrack", code: "FK", name: "FitTrack", text: "Workouts and progress", url: "https://fittrack.killerkc12.in/", color: "#ffa94d" }
 ];
 var HUB_URL = "https://killerkc12.in/";
 var KC = {

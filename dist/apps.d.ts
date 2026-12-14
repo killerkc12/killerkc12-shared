@@ -1,4 +1,4 @@
-export type AppId = 'portfolio' | 'masterytech' | 'fintrack' | 'taskboard' | 'pickshelf' | 'carcost';
+export type AppId = 'portfolio' | 'masterytech' | 'fintrack' | 'taskboard' | 'pickshelf' | 'carcost' | 'fittrack';
 export interface FamilyApp {
     id: AppId;
     code: string;
