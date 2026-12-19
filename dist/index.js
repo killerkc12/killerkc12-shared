@@ -82,7 +82,8 @@ var APPS = [
   { id: "taskboard", code: "TB", name: "TaskBoard", text: "Lists and tasks", url: "https://taskboard.killerkc12.in/", color: "#c9a2ff" },
   { id: "pickshelf", code: "PS", name: "PickShelf", text: "Products I recommend", url: "https://pickshelf.killerkc12.in/", color: "#ffd23f" },
   { id: "carcost", code: "CC", name: "CarCost", text: "EV vs petrol vs CNG costs", url: "https://cars.killerkc12.in/", color: "#3dd6c6" },
-  { id: "fittrack", code: "FK", name: "FitTrack", text: "Workouts and progress", url: "https://fittrack.killerkc12.in/", color: "#ffa94d" }
+  { id: "fittrack", code: "KS", name: "Kasrat", text: "Gym log & workout summary", url: "https://kasrat.killerkc12.in/", color: "#ffa94d" }
+  // formerly FitTrack; id kept
 ];
 var HUB_URL = "https://killerkc12.in/";
 var KC = {
