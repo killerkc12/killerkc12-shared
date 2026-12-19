@@ -1,6 +1,6 @@
 {
   "name": "@killerkc12/shared",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Shared sign-on, app switcher, family bar/footer and analytics for killerkc12.in apps",
   "type": "module",
   "main": "./dist/index.js",
@@ -22,7 +22,7 @@
   ],
   "sideEffects": false,
   "scripts": {
-    "build": "esbuild src/index.ts --bundle --format=esm --target=es2020 --jsx=automatic --external:react --external:react/jsx-runtime --external:firebase --external:firebase/* --external:posthog-js --outfile=dist/index.js && esbuild src/family.ts --bundle --format=esm --target=es2020 --jsx=automatic --external:react --external:react/jsx-runtime --external:firebase --external:firebase/* --external:posthog-js --banner:js='\"use client\";' --outfile=dist/family.js && esbuild src/vanilla.ts --bundle --format=iife --target=es2018 --minify --banner:js='/* killerkc12.in family bar + footer, from killerkc12/killerkc12-shared v1.7.0. Do not edit: update the shared package and copy dist/kc-family.js again. */' --outfile=dist/kc-family.js && tsc -p tsconfig.json"
+    "build": "esbuild src/index.ts --bundle --format=esm --target=es2020 --jsx=automatic --external:react --external:react/jsx-runtime --external:firebase --external:firebase/* --external:posthog-js --outfile=dist/index.js && esbuild src/family.ts --bundle --format=esm --target=es2020 --jsx=automatic --external:react --external:react/jsx-runtime --external:firebase --external:firebase/* --external:posthog-js --banner:js='\"use client\";' --outfile=dist/family.js && esbuild src/vanilla.ts --bundle --format=iife --target=es2018 --minify --banner:js='/* killerkc12.in family bar + footer, from killerkc12/killerkc12-shared v1.8.0. Do not edit: update the shared package and copy dist/kc-family.js again. */' --outfile=dist/kc-family.js && tsc -p tsconfig.json"
   },
   "peerDependencies": {
     "firebase": ">=10",

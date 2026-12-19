@@ -7,7 +7,7 @@ Code shared by the killerkc12.in apps (FinTrack Pro, MasteryTech, TaskBoard, Car
   strip for the top of public pages) and `<FamilyFooter>`. All use one app list (`APPS`) with the
   same codes and colours as the hub page's line map, so visitors always know they're on killerkc12.in
 - **`watchForUpdates({ registerSW, buildId })`**: PWA updates that only prompt when the page is really out of date
-- **`showUpdateToast(onReload)`**, the "new version available" notice it shows by default
+- **`showUpdateToast(onReload, options?)`**, the "new version available" notice it shows by default. On phones it's a full-width bar that keeps clear of the home indicator; pass `{ bottom: '84px' }` to sit above a bottom tab bar and `{ accent, accentText }` for the app's colour (`watchForUpdates({ toast })` passes these through). A plain string still works as the message
 - **Analytics** (PostHog): `initAnalytics(site)`, `identifyUser(uid)`, `resetAnalytics()`
 
 ## Install

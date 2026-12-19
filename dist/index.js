@@ -277,34 +277,47 @@ var FamilyFooter = ({ note, maxWidth = 1152, gutter = 16 }) => {
 
 // src/updateToast.ts
 var shown = null;
-function showUpdateToast(onReload, message = "A new version is available.") {
+function showUpdateToast(onReload, options = {}) {
   if (typeof document === "undefined" || shown) return;
+  const o = typeof options === "string" ? { message: options } : options;
+  const accent = o.accent || "#2684fc";
+  const bottom = o.bottom || "16px";
   const el = document.createElement("div");
   el.setAttribute("role", "status");
+  el.setAttribute("aria-live", "polite");
   el.style.cssText = [
     "position:fixed",
-    "left:50%",
-    "bottom:20px",
-    "transform:translateX(-50%)",
+    "left:12px",
+    "right:12px",
+    `bottom:calc(${bottom} + env(safe-area-inset-bottom, 0px))`,
+    "margin:0 auto",
+    "max-width:440px",
+    "box-sizing:border-box",
     "z-index:2147483000",
     "display:flex",
     "align-items:center",
-    "gap:12px",
-    "max-width:calc(100vw - 24px)",
-    "padding:10px 10px 10px 16px",
-    "border-radius:14px",
+    "gap:10px",
+    "padding:10px 8px 10px 14px",
+    "border-radius:16px",
     "background:#17181c",
     "color:#f2f2f4",
-    "font:500 14px/1.4 Inter,system-ui,sans-serif",
-    "box-shadow:0 12px 32px -8px rgba(0,0,0,.45)",
-    "border:1px solid #2e3038"
+    "font:500 14px/1.35 Inter,system-ui,-apple-system,sans-serif",
+    "box-shadow:0 12px 32px -6px rgba(0,0,0,.55)",
+    "border:1px solid #2e3038",
+    "transform:translateY(12px)",
+    "opacity:0",
+    "transition:transform .2s ease-out,opacity .2s ease-out"
   ].join(";");
+  const dot = document.createElement("span");
+  dot.setAttribute("aria-hidden", "true");
+  dot.style.cssText = `flex:none;width:8px;height:8px;border-radius:50%;background:${accent}`;
   const text = document.createElement("span");
-  text.textContent = message;
+  text.textContent = o.message || "A new version is available.";
+  text.style.cssText = "flex:1;min-width:0";
   const reload = document.createElement("button");
   reload.type = "button";
-  reload.textContent = "Reload";
-  reload.style.cssText = "border:0;border-radius:10px;padding:8px 14px;background:#2684fc;color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer";
+  reload.textContent = o.action || "Update";
+  reload.style.cssText = `flex:none;border:0;border-radius:10px;min-height:40px;padding:0 16px;background:${accent};color:${o.accentText || "#fff"};font:700 14px Inter,system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap`;
   reload.onclick = () => {
     reload.disabled = true;
     reload.textContent = "Updating\u2026";
@@ -314,14 +327,18 @@ function showUpdateToast(onReload, message = "A new version is available.") {
   close.type = "button";
   close.setAttribute("aria-label", "Dismiss");
   close.textContent = "\xD7";
-  close.style.cssText = "border:0;background:transparent;color:#9a9daa;font-size:20px;line-height:1;padding:4px 6px;cursor:pointer";
+  close.style.cssText = "flex:none;border:0;background:transparent;color:#9a9daa;font-size:22px;line-height:1;width:36px;height:40px;cursor:pointer;border-radius:10px";
   close.onclick = () => {
     el.remove();
     shown = null;
   };
-  el.append(text, reload, close);
+  el.append(dot, text, reload, close);
   document.body.appendChild(el);
   shown = el;
+  requestAnimationFrame(() => {
+    el.style.transform = "none";
+    el.style.opacity = "1";
+  });
 }
 
 // src/pwaUpdates.ts
@@ -349,7 +366,7 @@ function applyUpdate() {
 function watchForUpdates(options) {
   if (typeof window === "undefined") return;
   const { registerSW, buildId, versionUrl = "/version.json", intervalMs = 30 * 60 * 1e3 } = options;
-  const onUpdate = options.onUpdate ?? ((apply) => showUpdateToast(apply));
+  const onUpdate = options.onUpdate ?? ((apply) => showUpdateToast(apply, options.toast));
   let prompted = false;
   const deployed = async () => {
     try {
